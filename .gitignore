@@ -1,0 +1,97 @@
+# ==========================================
+# 1. 操作系统相关 (OS-specific)
+# ==========================================
+.DS_Store
+Thumbs.db
+*.swp
+desktop.ini
+
+# ==========================================
+# 2. Python 运行与构建缓存 (Python Build/Runtime)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# 3. 虚拟环境 (Virtual Environments) - 重点隔离
+# ==========================================
+# 建议在本地使用 venv, .venv, env 等名称
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+bin/
+include/
+share/
+
+# ==========================================
+# 4. 环境配置与敏感信息 (Environment Variables)
+# ==========================================
+.env
+.flaskenv
+*.secret
+secrets.yaml
+
+# ==========================================
+# 5. IDE 与 编辑器配置 (IDE/Editor)
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.pydevproject
+.settings/
+
+# ==========================================
+# 6. 测试与覆盖率 (Testing/Coverage)
+# ==========================================
+htmlcov/
+.tox/
+.noserc
+.pytest_cache/
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ==========================================
+# 7. Jupyter Notebook 相关
+# ==========================================
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+# 如果你不希望上传生成的检查点文件
+.virtual_documents/
+
+# ==========================================
+# 8. 数据科学/本地数据 (Data/Logs)
+# ==========================================
+# 排除大型数据集和日志
+*.log
+data/*.csv
+data/*.json
+data/*.parquet
+!data/sample.csv  # 除非你想保留一个样例文件
