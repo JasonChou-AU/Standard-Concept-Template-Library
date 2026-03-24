@@ -20,7 +20,6 @@ if __name__ == "__main__":
         objs = {}
         region_knowledge_wrappers = {}
 
-
         vertices_list = []
         faces_list = []
         total_num_vertices = 0
@@ -50,14 +49,22 @@ if __name__ == "__main__":
         affordance_label = np.zeros(pts.shape[0])
         for template, obj in objs.items():
             res = np.full((pts.shape[0]), False)
+
             if (obj.semantic == 'Screen'):
-                res = region_knowledge_wrappers[template].check(screen_affordance, pts)
+                mask = region_knowledge_wrappers[template].check(screen_affordance, pts)
+                res = np.where(mask, 1, 0) 
+                
+            elif (obj.semantic == 'Base'):
+                mask = region_knowledge_wrappers[template].check(base_affordance, pts)
+                res = np.where(mask, 2, 0) 
+
+       
             for idx in range(pts.shape[0]):
-                if (affordance_label[idx] == 0 and res[idx] != False):
+                if (affordance_label[idx] == 0 and res[idx] != 0):
                     affordance_label[idx] = res[idx]
 
         affordance_label = affordance_label.astype(np.int32)
-        color = COLOR20[affordance_label]
+        color = COLOR20[affordance_label] 
         pcd = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(pts))
         pcd.colors = o3d.utility.Vector3dVector(color)
         o3d.visualization.draw_geometries([pcd])

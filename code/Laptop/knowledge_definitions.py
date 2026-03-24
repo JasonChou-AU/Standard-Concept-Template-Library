@@ -25,13 +25,44 @@ def screen_affordance(obj, pt):
                     _pt[1] <= obj.size[1]/2 + AFFORDACE_PROXIMITY_THRES and
                     _pt[2] >= -obj.size[1]/2 - AFFORDACE_PROXIMITY_THRES and
                     _pt[2] <= obj.size[1]/2 + AFFORDACE_PROXIMITY_THRES)
-
-        
         else:
             return False
     
-    
     return is_affordance(obj, pt)
+
+
+def base_affordance(obj, pt):
+    
+    def is_affordance(obj, pt):
+        if (isinstance(obj, Regular_Base)):
+
+            _pt = inverse_transformation(pt, obj.position, obj.rotation)
+
+            L = obj.size[0]  
+            H = obj.size[1]  
+            W = obj.size[2]
+
+            in_y_range = (_pt[2] >= -W / 6 - AFFORDACE_PROXIMITY_THRES and 
+                          _pt[2] <=  W / 6 + AFFORDACE_PROXIMITY_THRES)
+
+            x_depth = L / 5
+
+            is_left_zone = (_pt[0] >= -L/2 - AFFORDACE_PROXIMITY_THRES and 
+                            _pt[0] <= -L/2 + x_depth + AFFORDACE_PROXIMITY_THRES)
+
+            is_right_zone = (_pt[0] <=  L/2 + AFFORDACE_PROXIMITY_THRES and 
+                             _pt[0] >=  L/2 - x_depth - AFFORDACE_PROXIMITY_THRES)
+
+            in_z_range = (_pt[1] >= -H/2 - AFFORDACE_PROXIMITY_THRES and 
+                          _pt[1] <=  H/2 + AFFORDACE_PROXIMITY_THRES)
+
+            return in_z_range and in_y_range and (is_left_zone or is_right_zone)
+        
+        return False
+            
+    return is_affordance(obj, pt)
+
+
 
 
 def part_pose(obj):
