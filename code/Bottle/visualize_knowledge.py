@@ -43,16 +43,25 @@ if __name__ == "__main__":
 
         # affordance
         affordance_label = np.zeros(pts.shape[0])
+
         for template, obj in objs.items():
             res = np.full((pts.shape[0]), False)
+
             if (obj.semantic == 'Lid'):
-                res = region_knowledge_wrappers[template].check(lid_affordance, pts)
+                mask = region_knowledge_wrappers[template].check(lid_affordance, pts)
+                res = np.where(mask, 1, 0) 
+                
+            elif (obj.semantic == 'Body'):
+                mask = region_knowledge_wrappers[template].check(body_affordance, pts)
+                res = np.where(mask, 2, 0) 
+
+       
             for idx in range(pts.shape[0]):
-                if (affordance_label[idx] == 0 and res[idx] != False):
+                if (affordance_label[idx] == 0 and res[idx] != 0):
                     affordance_label[idx] = res[idx]
 
         affordance_label = affordance_label.astype(np.int32)
-        color = COLOR20[affordance_label]
+        color = COLOR20[affordance_label] 
         pcd = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(pts))
         pcd.colors = o3d.utility.Vector3dVector(color)
         o3d.visualization.draw_geometries([pcd])
@@ -64,7 +73,7 @@ if __name__ == "__main__":
         for template, obj in objs.items():
 
             pose = part_pose(obj)
-            poses.append(poses)
+            poses.append(pose)
 
             coordinate = o3d.geometry.TriangleMesh.create_coordinate_frame(size=0.5)
             v = np.array(coordinate.vertices)
