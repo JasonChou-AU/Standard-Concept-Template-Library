@@ -6,7 +6,7 @@
 
 ### 2. Affordance Knowledge Integration
 * **`code/Bottle/knowledge_definitions.py`**: Implemented `body_affordance` logic specifically for cylindrical geometric templates.
-* **`code/Laptop/visualize_knowledge.py`**: Integrated `base_affordance` to define and detect graspable regions for base components.
+* **`code/Laptop/knowledge_definitions.py`**: Integrated `base_affordance` to define and detect graspable regions for base components.
 
 ### 3. Visualization Enhancement
 * **Multi-class Rendering**: Refactored `visualize.py` to support multi-class affordance visualization.
